@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oro Génesis - Oro Laminado 18K</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Raleway:wght@100;200;300;400;600;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Video de fondo simulado con gradientes animados */
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 30% 40%, rgba(255, 215, 0, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+                linear-gradient(135deg, #000000 0%, #0a0500 50%, #000000 100%);
+            animation: bgMove 15s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes bgMove {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            50% {
+                transform: scale(1.05) rotate(1deg);
+            }
+        }
+
+        /* Efecto de luces flotantes */
+        .lights {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .light {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .light-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+            top: -200px;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .light-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            top: 50%;
+            right: 5%;
+            animation-delay: 5s;
+        }
+
+        .light-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255, 223, 0, 0.12) 0%, transparent 70%);
+            bottom: -100px;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(50px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-30px, 30px) scale(0.9);
+            }
+        }
+
+        /* Partículas brillantes */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navegación moderna */
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            gap: 60px;
+            backdrop-filter: blur(20px);
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid transparent;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        nav a:hover {
+            color: #ffd700;
+            letter-spacing: 5px;
+        }
+
+        nav a:hover::before {
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: scale(1.15);
+        }
+
+        /* Contenedor principal */
+        .hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1600px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 120px;
+            align-items: center;
+        }
+
+        /* Lado izquierdo - Texto */
+        .text-side {
+            padding: 60px;
+            animation: slideInLeft 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 120px;
+            font-weight: 300;
+            line-height: 0.9;
+            letter-spacing: 10px;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #ffd700 0%, #d4af37 25%, #ffd700 50%, #d4af37 75%, #ffd700 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+            position: relative;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .brand-name::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, #ffd700 0%, transparent 100%);
+        }
+
+        .tagline {
+            font-size: 14px;
+            font-weight: 200;
+            letter-spacing: 4px;
+            color: rgba(212, 175, 55, 0.7);
+            text-transform: uppercase;
+            margin-bottom: 50px;
+        }
+
+        .description {
+            font-size: 16px;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+            margin-bottom: 60px;
+            max-width: 600px;
+        }
+
+        .social-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .social-handle {
+            font-size: 13px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: rgba(212, 175, 55, 0.5);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            font-size: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(212, 175, 55, 0.1));
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .social-links a:hover::before {
+            transform: translateY(0);
+        }
+
+        .social-links a:hover {
+            color: #ffd700;
+            border-color: #ffd700;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .social-links a i {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Lado derecho - Logo */
+        .logo-side {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: slideInRight 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .logo-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Anillo exterior giratorio */
+        .rotating-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .rotating-ring::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #ffd700;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .rotating-ring-2 {
+            position: absolute;
+            width: 85%;
+            height: 85%;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            animation: rotate 30s linear infinite reverse;
+        }
+
+        /* Logo central */
+        .logo-center {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            animation: float-logo 6s ease-in-out infinite;
+        }
+
+        @keyframes float-logo {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .logo-icon {
+            width: 300px;
+            height: 300px;
+            filter: drop-shadow(0 0 60px rgba(255, 215, 0, 0.4));
+            margin-bottom: 30px;
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            font-weight: 400;
+            letter-spacing: 12px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffd700 0%, #d4af37 50%, #ffd700 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        .logo-divider {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 20px auto;
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            font-weight: 200;
+            letter-spacing: 6px;
+            color: rgba(212, 175, 55, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .hero-content {
+                gap: 80px;
+            }
+
+            .brand-name {
+                font-size: 90px;
+            }
+
+            .logo-container {
+                width: 500px;
+                height: 500px;
+            }
+
+            .logo-icon {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+                text-align: center;
+            }
+
+            .text-side {
+                padding: 40px 20px;
+            }
+
+            .brand-name {
+                font-size: 80px;
+            }
+
+            .description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .social-section {
+                align-items: center;
+            }
+
+            .logo-container {
+                width: 400px;
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                gap: 30px;
+                flex-wrap: wrap;
+                padding: 30px 20px;
+            }
+
+            nav a {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .brand-name {
+                font-size: 60px;
+                letter-spacing: 6px;
+            }
+
+            .logo-container {
+                width: 350px;
+                height: 350px;
+            }
+
+            .logo-icon {
+                width: 200px;
+                height: 200px;
+            }
+
+            .logo-text {
+                font-size: 48px;
+                letter-spacing: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-name {
+                font-size: 48px;
+            }
+
+            .logo-container {
+                width: 280px;
+                height: 280px;
+            }
+
+            .logo-icon {
+                width: 160px;
+                height: 160px;
+            }
+
+            .logo-text {
+                font-size: 36px;
+            }
+        }
+         /* Fondo animado */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.04) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 100;
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .logo-header {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #ffd700 0%, #d4af37 50%, #ffd700 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 80px 60px;
+        }
+
+        /* Título de sección */
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            background: linear-gradient(135deg, #ffd700 0%, #d4af37 50%, #ffd700 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            font-weight: 200;
+            letter-spacing: 4px;
+            color: rgba(212, 175, 55, 0.6);
+            text-transform: uppercase;
+        }
+
+        /* Filtros */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #d4af37;
+            padding: 12px 30px;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: #ffd700;
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        /* Grid de productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        /* Tarjeta de producto */
+        .product-card {
+            background: rgba(20, 15, 10, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 215, 0, 0.5);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #1a1410 0%, #0f0a05 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .img {
+            width: 500px;
+            height: 400px;
+        }
+
+        .product-image i {
+            font-size: 80px;
+            color: rgba(212, 175, 55, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        .product-card:hover .product-image i {
+            color: rgba(255, 215, 0, 0.5);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            color: #ffd700;
+            padding: 6px 16px;
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-category {
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: rgba(212, 175, 55, 0.5);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #d4af37;
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .product-card:hover .product-name {
+            color: #ffd700;
+        }
+
+        .product-description {
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 20px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 300;
+            color: #ffd700;
+            letter-spacing: 1px;
+        }
+
+        .product-btn {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: #d4af37;
+            padding: 10px 24px;
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .product-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: #ffd700;
+            color: #ffd700;
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            font-size: 18px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: #ffd700;
+            border-color: #ffd700;
+            transform: translateY(-5px);
+        }
+
+        .footer-text {
+            font-size: 11px;
+            font-weight: 200;
+            letter-spacing: 2px;
+            color: rgba(212, 175, 55, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 30px;
+            }
+
+            .section-title {
+                font-size: 56px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 25px;
+                padding: 30px 30px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .container {
+                padding: 60px 30px;
+            }
+
+            .section-title {
+                font-size: 42px;
+                letter-spacing: 4px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div class="video-bg"></div>
+
+        <div class="lights">
+            <div class="light light-1"></div>
+            <div class="light light-2"></div>
+            <div class="light light-3"></div>
+        </div>
+
+        <canvas id="particles"></canvas>
+
+        <div class="content-wrapper">
+            <nav>
+                <a href="#manillas">MANILLAS</a>
+                <a href="#aretes">ARETES</a>
+                <a href="#collares">COLLARES</a>
+                <a href="#dijes">DIJES</a>
+            </nav>
+
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="text-side">
+                        <div class="brand-name">ORO<br>GÉNESIS</div>
+                        <div class="tagline">Oro Laminado 18K</div>
+                        <p class="description">
+                            En nuestro emprendimiento de oro laminado de 18k creemos que el lujo no tiene porque ser
+                            inalcanzable.
+                            Por eso ofrecemos piezas únicas que combinan elegancia, autoridad y estilo, siempre con la
+                            garantía
+                            de un brillo que perdura en el tiempo.
+                        </p>
+                        <div class="social-section">
+                            <div class="social-handle">@oro_genesis_</div>
+                            <div class="social-links">
+                                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="logo-side">
+                        <div class="logo-container">
+                            <div class="rotating-ring"></div>
+                            <div class="rotating-ring-2"></div>
+
+                            <div class="logo-center">
+                                <svg class="logo-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="gold1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+                                            <stop offset="50%" style="stop-color:#d4af37;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#ffd700;stop-opacity:1" />
+                                        </linearGradient>
+                                        <filter id="glow2">
+                                            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                                            <feMerge>
+                                                <feMergeNode in="coloredBlur" />
+                                                <feMergeNode in="SourceGraphic" />
+                                            </feMerge>
+                                        </filter>
+                                        <radialGradient id="diamondFill">
+                                            <stop offset="0%" style="stop-color:#ffd700;stop-opacity:0.1" />
+                                            <stop offset="100%" style="stop-color:#d4af37;stop-opacity:0" />
+                                        </radialGradient>
+                                    </defs>
+
+                                    <!-- Círculos decorativos -->
+                                    <circle cx="100" cy="100" r="90" fill="none" stroke="url(#gold1)" stroke-width="0.5"
+                                        opacity="0.2" />
+                                    <circle cx="100" cy="100" r="70" fill="none" stroke="url(#gold1)" stroke-width="0.5"
+                                        opacity="0.3" />
+
+                                    <!-- Ornamentos florales superiores -->
+                                    <path d="M 100 30 C 95 32 92 35 90 40 C 88 35 85 32 80 30" fill="none"
+                                        stroke="url(#gold1)" stroke-width="1.5" opacity="0.6" />
+                                    <path d="M 100 30 C 105 32 108 35 110 40 C 112 35 115 32 120 30" fill="none"
+                                        stroke="url(#gold1)" stroke-width="1.5" opacity="0.6" />
+
+                                    <!-- Ornamentos florales inferiores -->
+                                    <path d="M 100 170 C 95 168 92 165 90 160 C 88 165 85 168 80 170" fill="none"
+                                        stroke="url(#gold1)" stroke-width="1.5" opacity="0.6" />
+                                    <path d="M 100 170 C 105 168 108 165 110 160 C 112 165 115 168 120 170" fill="none"
+                                        stroke="url(#gold1)" stroke-width="1.5" opacity="0.6" />
+
+                                    <!-- Diamante principal con resplandor -->
+                                    <g filter="url(#glow2)">
+                                        <!-- Relleno sutil del diamante -->
+                                        <path d="M 100 60 L 130 95 L 100 140 L 70 95 Z" fill="url(#diamondFill)" />
+
+                                        <!-- Contorno del diamante -->
+                                        <path d="M 100 60 L 130 95 L 100 140 L 70 95 Z" fill="none" stroke="url(#gold1)"
+                                            stroke-width="3" stroke-linejoin="bevel" />
+
+                                        <!-- Líneas internas del diamante -->
+                                        <line x1="70" y1="95" x2="130" y2="95" stroke="url(#gold1)"
+                                            stroke-width="2.5" />
+                                        <line x1="100" y1="60" x2="70" y2="95" stroke="url(#gold1)" stroke-width="2"
+                                            opacity="0.8" />
+                                        <line x1="100" y1="60" x2="130" y2="95" stroke="url(#gold1)" stroke-width="2"
+                                            opacity="0.8" />
+                                        <line x1="85" y1="95" x2="100" y2="140" stroke="url(#gold1)" stroke-width="1.8"
+                                            opacity="0.6" />
+                                        <line x1="100" y1="95" x2="100" y2="140" stroke="url(#gold1)" stroke-width="2.5"
+                                            opacity="0.9" />
+                                        <line x1="115" y1="95" x2="100" y2="140" stroke="url(#gold1)" stroke-width="1.8"
+                                            opacity="0.6" />
+
+                                        <!-- Línea central superior -->
+                                        <line x1="100" y1="60" x2="100" y2="95" stroke="url(#gold1)"
+                                            stroke-width="2.5" />
+                                    </g>
+
+                                    <!-- Ornamentos laterales -->
+                                    <path d="M 50 90 Q 45 93 48 98 M 50 100 Q 45 103 48 108" fill="none"
+                                        stroke="url(#gold1)" stroke-width="1.3" opacity="0.5" />
+                                    <path d="M 150 90 Q 155 93 152 98 M 150 100 Q 155 103 152 108" fill="none"
+                                        stroke="url(#gold1)" stroke-width="1.3" opacity="0.5" />
+
+                                    <!-- Detalles adicionales -->
+                                    <circle cx="100" cy="60" r="3" fill="url(#gold1)" opacity="0.4" />
+                                    <circle cx="70" cy="95" r="2" fill="url(#gold1)" opacity="0.4" />
+                                    <circle cx="130" cy="95" r="2" fill="url(#gold1)" opacity="0.4" />
+                                </svg>
+
+                                <div class="logo-divider"></div>
+                                <div class="logo-text">ORO<br>GÉNESIS</div>
+                                <div class="logo-subtitle">ORO LAMINADO 18K</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <div class="bg-layer"></div>
+
+    <header>
+        <div class="logo-header">ORO GÉNESIS</div>
+        <nav>
+            <a href="#inicio">INICIO</a>
+            <a href="#catalogo" class="active">CATÁLOGO</a>
+            <a href="#contacto">CONTACTO</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="section-header">
+            <h1 class="section-title">COLECCIÓN</h1>
+            <p class="section-subtitle">Oro Laminado 18K</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="todos">TODOS</button>
+            <button class="filter-btn" data-filter="manillas">MANILLAS</button>
+            <button class="filter-btn" data-filter="aretes">ARETES</button>
+            <button class="filter-btn" data-filter="collares">COLLARES</button>
+            <button class="filter-btn" data-filter="dijes">DIJES</button>
+        </div>
+
+        <div class="products-grid">
+            <!-- MANILLAS -->
+            <div class="product-card" data-category="manillas">
+                <div class="product-image">
+                    <img src="im" alt="manilla" class="img">
+                    <span class="product-badge">NUEVO</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Manillas</div>
+                    <h3 class="product-name">Jesus Crist</h3>
+                    <p class="product-description">
+                        Manilla de eslabones entrelazados con acabado pulido espejo. Diseño basado en nuestra fé.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$299.990</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="manillas">
+                <div class="product-image">
+                    <img src="Pulsera Rolex.png" alt="manilla" class="img">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Manillas</div>
+                    <h3 class="product-name">Serpiente Dorada</h3>
+                    <p class="product-description">
+                        Elegante manilla con diseño de serpiente texturizada. Símbolo de sabiduría y transformación en oro laminado.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$320.000</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="manillas" >
+                <div class="product-image">
+                    <img src="Pulsera Dije Saco.png" class="img">
+                    <span class="product-badge">EXCLUSIVO</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Manillas</div>
+                    <h3 class="product-name">Cadena Imperial</h3>
+                    <p class="product-description">
+                        Manilla de cadena gruesa tipo cubana. Acabado premium con cierre de seguridad. Perfecta para cualquier ocasión.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$400.000</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ARETES -->
+            <div class="product-card" data-category="aretes">
+                <div class="product-image">
+                    <img src="Pulsera Dije Jesús.png" class="img">
+                    <span class="product-badge">NUEVO</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Aretes</div>
+                    <h3 class="product-name">Argollas Clásicas</h3>
+                    <p class="product-description">
+                        Argollas medianas con acabado brillante. Diseño versátil que nunca pasa de moda. Perfectas para uso diario.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$120.000</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="aretes">
+                <div class="product-image">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Aretes</div>
+                    <h3 class="product-name">Gotas de Luz</h3>
+                    <p class="product-description">
+                        Aretes colgantes con diseño de gota. Movimiento elegante que captura la luz con cada paso. Sofisticación pura.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$160.000</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="aretes">
+                <div class="product-image">
+                    <i class="fas fa-certificate"></i>
+                    <span class="product-badge">EXCLUSIVO</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Aretes</div>
+                    <h3 class="product-name">Mariposa Real</h3>
+                    <p class="product-description">
+                        Delicados aretes con forma de mariposa. Detalles texturizados que añaden dimensión. Belleza en movimiento.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$140.000</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLLARES -->
+            <div class="product-card" data-category="collares">
+                <div class="product-image">
+                    <img src="img/image (2).png">
+                    <span class="product-badge">NUEVO</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Collares</div>
+                    <h3 class="product-name">Cadena Solitaria</h3>
+                    <p class="product-description">
+                        Collar minimalista de cadena delgada. Elegancia discreta que complementa cualquier look. Longitud ajustable.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$200.000</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="collares">
+                <div class="product-image">
+                    <img src="img/image (1).png">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Collares</div>
+                    <h3 class="product-name">Estrella Polar</h3>
+                    <p class="product-description">
+                        Collar con dije de estrella brillante. Simboliza guía y esperanza. Acabado luminoso que destaca en cualquier ocasión.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$180.000</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="collares">
+                <div class="product-image">
+                    <i class="fas fa-infinity"></i>
+                    <span class="product-badge">EXCLUSIVO</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Collares</div>
+                    <h3 class="product-name">Infinito Dorado</h3>
+                    <p class="product-description">
+                        Collar con símbolo del infinito. Representa amor eterno y conexión perpetua. Regalo perfecto cargado de significado.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$190.000</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIJES -->
+            <div class="product-card" data-category="dijes">
+                <div class="product-image">
+                    <img src="img/hoja de vida.jpg">
+                    <span class="product-badge">NUEVO</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Dijes</div>
+                    <h3 class="product-name">Hoja de Vida</h3>
+                    <p class="product-description">
+                        Dije con forma de hoja detallada. Simboliza crecimiento y renovación. Diseño orgánico que conecta con la naturaleza.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$85.000</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dijes">
+                <div class="product-image">
+                    <i class="fas fa-feather"></i>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Dijes</div>
+                    <h3 class="product-name">Pluma Celestial</h3>
+                    <p class="product-description">
+                        Dije de pluma texturizada. Representa libertad y espiritualidad. Liviano y elegante, perfecto para combinaciones.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$95.000</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dijes">
+                <div class="product-image">
+                    <i class="fas fa-compass"></i>
+                    <span class="product-badge">EXCLUSIVO</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Dijes</div>
+                    <h3 class="product-name">Brújula del Destino</h3>
+                    <p class="product-description">
+                        Dije de brújula con detalles móviles. Simboliza dirección y propósito. Pieza conversadora con significado profundo.
+                    </p>
+                    <div class="product-footer">
+                        <span class="product-price">$110.000</span>
+                        <button class="product-btn">VER DETALLES</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="footer-text">ORO GÉNESIS © 2025 - Oro Laminado 18K | @oro_genesis_</p>
+    </footer>
+    </div>
+    <script>
+        // Sistema de partículas con Canvas
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+
+                this.opacity += (Math.random() - 0.5) * 0.02;
+                this.opacity = Math.max(0, Math.min(0.5, this.opacity));
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = `rgba(255, 215, 0, ${this.opacity})`;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        const particles = [];
+        for (let i = 0; i < 80; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Efecto parallax suave al mover el mouse
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+
+            document.querySelector('.logo-center').style.transform =
+                `translate(${moveX}px, ${moveY}px)`;
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+                e.preventDefault();
+            });
+        });
+         // Sistema de filtros
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remover active de todos los botones
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Añadir active al botón clickeado
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                productCards.forEach(card => {
+                    if (filterValue === 'todos') {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        if (card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    }
+                });
+            });
+        });
+
+        // Animación de entrada para las tarjetas
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        productCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+            observer.observe(card);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+
+</html>
